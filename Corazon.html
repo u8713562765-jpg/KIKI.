@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Grid</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+  }
+
+  .square {
+    width: 12px;
+    height: 12px;
+    background: #b026ff;
+    position: absolute;
+    opacity: 0;
+    transform: scale(0);
+    box-shadow: 0 0 10px #b026ff, 0 0 20px #b026ff;
+    animation: appear 1.5s ease forwards;
+  }
+
+  @keyframes appear {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 220px; /* MÁS ABAJO */
+    color: #fff;
+    font-size: 24px;
+    opacity: 0;
+    animation: showText 2s ease forwards;
+    animation-delay: 2s;
+  }
+
+  @keyframes showText {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="container" id="container">
+  <div class="text">I LOVE YOU KIKI</div>
+</div>
+
+<script>
+const container = document.getElementById("container");
+
+const heart = [
+  [4,0],[5,0],[6,0],[9,0],[10,0],[11,0],
+  [3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1],
+  [2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,2],[12,2],[13,2],
+  [3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[9,3],[10,3],[11,3],[12,3],
+  [4,4],[5,4],[6,4],[7,4],[8,4],[9,4],[10,4],[11,4],
+  [5,5],[6,5],[7,5],[8,5],[9,5],[10,5],
+  [6,6],[7,6],[8,6],[9,6],
+  [7,7],[8,7],
+  [7,8]
+];
+
+heart.forEach((pos, i) => {
+  const div = document.createElement("div");
+  div.classList.add("square");
+  div.style.left = (pos[0] * 18) + "px";
+  div.style.top = (pos[1] * 18) + "px";
+  div.style.animationDelay = (i * 0.03) + "s";
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
